@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brújula Adolescente — Orientación sobre Atención, Energía y Vida Social</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <header class="header-bar">
+    <a href="index.html" class="logo-link">
+      <div class="logo-icon">B</div>
+      <span>Brújula Adolescente</span>
+    </a>
+    <span class="local-badge">Privado · Tus datos no salen de este navegador</span>
+  </header>
+
+<section class="hero-banner-img">
+  <div class="hero-content">
+    <span class="kicker">Guía Orientativa · 10  años a mas</span>
+    <h1>Entender cómo funciona su mente es el primer paso para acompañarlo</h1>
+    <p>Recorre 32 situaciones de la vida diaria sobre concentración, inquietud, relaciones sociales y sensibilidad a los estímulos. Al terminar obtendrás una explicación clara y consejos prácticos según su perfil.</p>
+  </div>
+</section>
+
+  <!-- Barra de progreso y pestañas -->
+  <nav class="nav-sticky">
+    <div class="progress-header">
+      <span id="txtProgreso">0 de 32 situaciones respondidas</span>
+      <button type="button" onclick="limpiarTodo()" style="background:none;border:none;color:#BE123C;font-weight:700;cursor:pointer;font-size:0.8rem;">Reiniciar</button>
+    </div>
+    <div class="track"><div class="track-fill" id="barraProgreso"></div></div>
+    <div class="steps-tabs">
+      <button type="button" class="step-tab active" id="tab_0" onclick="irPaso(0)">1. Inicio</button>
+      <button type="button" class="step-tab" id="tab_1" onclick="irPaso(1)">2. Atención</button>
+      <button type="button" class="step-tab" id="tab_2" onclick="irPaso(2)">3. Energía</button>
+      <button type="button" class="step-tab" id="tab_3" onclick="irPaso(3)">4. Social</button>
+      <button type="button" class="step-tab" id="tab_4" onclick="irPaso(4)">5. Sentidos</button>
+    </div>
+  </nav>
+
+  <!-- PASO 0: DATOS -->
+  <section class="panel active" id="panel_0">
+    <div class="panel-head">
+      <div class="panel-num num-blue">1</div>
+      <div>
+        <h2>Datos básicos</h2>
+        <p>Personaliza la hoja de respuestas final. Completar todo toma unos 4 minutos.</p>
+      </div>
+    </div>
+    <div class="fields-row">
+      <div class="field-group">
+        <label for="inpNombre">Nombre o apodo del adolescente</label>
+        <input type="text" id="inpNombre" placeholder="Ej. Sebas, Paty, Mateo..." oninput="guardarBorrador()">
+      </div>
+      <div class="field-group">
+        <label for="inpEdad">Edad (años)</label>
+        <input type="number" id="inpEdad" min="11" max="18" value="14" oninput="guardarBorrador()">
+      </div>
+      <div class="field-group">
+        <label for="inpInformante">¿Quién responde este test?</label>
+        <select id="inpInformante" onchange="guardarBorrador()">
+          <option value="Madre o Padre">Madre o Padre</option>
+          <option value="El propio adolescente">El propio adolescente</option>
+          <option value="Familiar o Tutor">Familiar o Tutor</option>
+          <option value="Docente / Orientador">Docente / Orientador</option>
+        </select>
+      </div>
+    </div>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-outline" onclick="llenarEjemplo()">Rellenar ejemplo rápido</button>
+      <button type="button" class="btn btn-brand" onclick="irPaso(1)">Comenzar bloque 1 &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PASO 1: ATENCIÓN -->
+  <section class="panel" id="panel_1">
+    <div class="panel-head">
+      <div class="panel-num num-blue">2</div>
+      <div>
+        <h2>Atención, memoria y organización</h2>
+        <p>Observa cómo maneja las tareas escolares, los tiempos y sus objetos cotidianos.</p>
+      </div>
+    </div>
+    <div id="lista_mod_1"></div>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-outline" onclick="irPaso(0)">&larr; Anterior</button>
+      <button type="button" class="btn btn-brand" onclick="validarYAvanzar(1, 2)">Siguiente: Energía &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PASO 2: ENERGÍA -->
+  <section class="panel" id="panel_2">
+    <div class="panel-head">
+      <div class="panel-num num-amber">3</div>
+      <div>
+        <h2>Motor interno, inquietud e impulsividad</h2>
+        <p>Evalúa la actividad física o mental, la impaciencia y el freno antes de hablar o actuar.</p>
+      </div>
+    </div>
+    <div id="lista_mod_2"></div>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-outline" onclick="irPaso(1)">&larr; Anterior</button>
+      <button type="button" class="btn btn-brand" onclick="validarYAvanzar(2, 3)">Siguiente: Social &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PASO 3: SOCIAL -->
+  <section class="panel" id="panel_3">
+    <div class="panel-head">
+      <div class="panel-num num-emerald">4</div>
+      <div>
+        <h2>Conexión social y lectura de indirectas</h2>
+        <p>Explora cómo interpreta bromas, charlas grupales y el esfuerzo por encajar.</p>
+      </div>
+    </div>
+    <div id="lista_mod_3"></div>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-outline" onclick="irPaso(2)">&larr; Anterior</button>
+      <button type="button" class="btn btn-brand" onclick="validarYAvanzar(3, 4)">Siguiente: Sentidos &rarr;</button>
+    </div>
+  </section>
+
+  <!-- PASO 4: SENTIDOS -->
+  <section class="panel" id="panel_4">
+    <div class="panel-head">
+      <div class="panel-num num-rose">5</div>
+      <div>
+        <h2>Rutinas, intereses profundos y sentidos</h2>
+        <p>Analiza su reacción ante cambios imprevistos, ruidos o texturas y su capacidad de hiperfoco.</p>
+      </div>
+    </div>
+    <div id="lista_mod_4"></div>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-outline" onclick="irPaso(3)">&larr; Anterior</button>
+      <button type="button" class="btn btn-emerald" onclick="verResultados()">Ver hoja de respuestas y consejos &rarr;</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const PREGUNTAS = [
+  // Bloque 1: Atención (inatt)
+  { mod: 1, dim: "inatt", text: "Se le pasan detalles por alto en tareas o exámenes aunque domine el tema.", hint: "Por ejemplo, deja preguntas sin ver al reverso de la hoja o falla en signos simples." },
+  { mod: 1, dim: "inatt", text: "Le cuesta sostener el hilo en lecturas largas o explicaciones seguidas.", hint: "Tiene que releer el mismo párrafo varias veces porque su mente se fue a otro tema." },
+  { mod: 1, dim: "inatt", text: "Parece no escuchar cuando le hablan de frente, incluso sin ruidos alrededor.", hint: "Le das una indicación mirándolo y al minuto pregunta qué le habías dicho." },
+  { mod: 1, dim: "inatt", text: "Empieza actividades con entusiasmo, pero le cuesta terminarlas.", hint: "Deja proyectos a medias, cuadernos inconclusos o el cuarto ordenado a la mitad." },
+  { mod: 1, dim: "inatt", text: "Se le desordenan los tiempos, las fechas de entrega o sus materiales.", hint: "Calcula mal cuánto tarda una tarea y termina haciéndola bajo presión a última hora." },
+  { mod: 1, dim: "inatt", text: "Posterga mucho las tareas que exigen esfuerzo mental continuo.", hint: "Evita sentarse a redactar o estudiar temas densos hasta que ya no queda margen." },
+  { mod: 1, dim: "inatt", text: "Pierde o no recuerda dónde dejó objetos que usa todos los días.", hint: "Busca a diario llaves, audífonos, cargador, billetera o cuadernos." },
+  { mod: 1, dim: "inatt", text: "Cualquier ruido leve o idea repentina lo saca de lo que estaba haciendo.", hint: "Abandona lo que hacía para revisar algo que se le cruzó por la cabeza." },
+
+  // Bloque 2: Energía e Impulso (hyper)
+  { mod: 2, dim: "hyper", text: "Mueve manos, pies o manipula objetos sin parar mientras está sentado.", hint: "Gira el lapicero, mueve la pierna o hace garabatos para poder mantenerse atento." },
+  { mod: 2, dim: "hyper", text: "Le cuesta permanecer sentado en momentos donde se espera quietud.", hint: "Se levanta varias veces de la mesa o busca excusas para caminar en clase." },
+  { mod: 2, dim: "hyper", text: "Siente una aceleración mental o inquietud interna difícil de apagar.", hint: "Comenta que su cabeza 'no deja de dar vueltas', sobre todo al intentar dormir." },
+  { mod: 2, dim: "hyper", text: "Le cuesta estar en actividades muy tranquilas o en silencio total.", hint: "Necesita música de fondo o hacer dos cosas a la vez para no sentirse inquieto." },
+  { mod: 2, dim: "hyper", text: "Habla rápido, mucho o salta de un tema a otro sin pausa.", hint: "Empieza contando algo del colegio y en medio mete tres historias distintas." },
+  { mod: 2, dim: "hyper", text: "Responde antes de que terminen de formularle la pregunta.", hint: "Anticipa lo que vas a decir y contesta antes de tiempo." },
+  { mod: 2, dim: "hyper", text: "Le genera mucha impaciencia tener que esperar su turno.", hint: "Se frustra rápido en filas, esperas o cuando alguien tarda en responderle." },
+  { mod: 2, dim: "hyper", text: "Interrumpe conversaciones o entra en charlas sin notar el momento.", hint: "Opina de golpe porque sintió el impulso inmediato de decir lo que pensaba." },
+
+  // Bloque 3: Vida Social (social)
+  { mod: 3, dim: "social", text: "Prefiere actividades a solas o con 1 o 2 amigos antes que grupos grandes.", hint: "Se siente mucho más tranquilo en su espacio que en fiestas o reuniones numerosas." },
+  { mod: 3, dim: "social", text: "Interpreta de forma literal las bromas, ironías o frases con doble sentido.", hint: "A veces duda si alguien le habla en serio o si está bromeando." },
+  { mod: 3, dim: "social", text: "Le cuesta sostener 'charlas de relleno' sobre temas triviales.", hint: "No sabe qué conversar en el recreo si no hablan de un tema concreto que le interese." },
+  { mod: 3, dim: "social", text: "Dice comentarios muy directos y honestos sin notar que pueden sonar bruscos.", hint: "Corrige un dato o dice la verdad sin intención de herir, aunque otros se incomoden." },
+  { mod: 3, dim: "social", text: "Termina muy agotado después de convivir varias horas en el colegio o en grupo.", hint: "Al llegar a casa necesita encerrarse en silencio un rato para 'recargar batería'." },
+  { mod: 3, dim: "social", text: "Siente que debe 'actuar' o imitar gestos para encajar con los de su edad.", hint: "Ensaya qué decir o copia expresiones de otros para no parecer diferente." },
+  { mod: 3, dim: "social", text: "Le cuesta notar indirectas o intenciones ocultas en otros adolescentes.", hint: "Puede ser muy confiado o literal frente a dinámicas sociales ambiguas." },
+  { mod: 3, dim: "social", text: "Conecta más fácil con adultos o niños menores que con pares de su edad.", hint: "Siente que los chicos de su edad tienen códigos sociales confusos." },
+
+  // Bloque 4: Rutinas y Sentidos (rigid)
+  { mod: 4, dim: "rigid", text: "Los cambios de planes sin previo aviso lo descolocan o lo irritan.", hint: "Si se cancela una salida o cambian un horario, le cuesta mucho reacomodarse." },
+  { mod: 4, dim: "rigid", text: "Tiene temas de interés muy profundos sobre los que investiga a fondo.", hint: "Puede aprenderse todos los detalles de un juego, historia, música, ciencia o código." },
+  { mod: 4, dim: "rigid", text: "Cuando algo le apasiona, entra en 'hiperfoco' y pierde la noción del tiempo.", hint: "Se concentra tanto que olvida comer, mirar el reloj o escuchar si lo llaman." },
+  { mod: 4, dim: "rigid", text: "Detecta detalles visuales, sonidos leves o patrones que otros pasan por alto.", hint: "Nota el zumbido de un aparato, un objeto fuera de sitio o un detalle mínimo." },
+  { mod: 4, dim: "rigid", text: "Le molestan intensamente ciertos ruidos, luces fuertes o lugares con bullicio.", hint: "Se satura en centros comerciales, salones ruidosos o con sonidos repetitivos." },
+  { mod: 4, dim: "rigid", text: "Es muy selectivo con las texturas de la ropa o de ciertas comidas.", hint: "Le desesperan las etiquetas, costuras de medias o comidas con texturas mezcladas." },
+  { mod: 4, dim: "rigid", text: "Tiene secuencias o hábitos fijos que le dan calma en su día a día.", hint: "Ordenar sus cosas de cierta forma o repetir una rutina antes de dormir." },
+  { mod: 4, dim: "rigid", text: "Le cuesta cambiar de actividad de golpe cuando está concentrado en algo suyo.", hint: "Se frustra si le piden dejar lo que hace sin avisarle unos minutos antes." }
+];
+
+const ESCALA = [
+  { val: 0, label: "Casi nunca" },
+  { val: 1, label: "A veces" },
+  { val: 2, label: "Con frecuencia" },
+  { val: 3, label: "Casi siempre" }
+];
+
+const STORAGE_BORRADOR = "brujula_draft_v4";
+const STORAGE_FINAL = "brujula_result_v4";
+
+function construirPreguntas() {
+  [1, 2, 3, 4].forEach(m => {
+    document.getElementById(`lista_mod_${m}`).innerHTML = "";
+  });
+
+  PREGUNTAS.forEach((p, idx) => {
+    const target = document.getElementById(`lista_mod_${p.mod}`);
+    const radios = ESCALA.map(e => `
+      <label class="choice-pill">
+        <input type="radio" name="q_${idx}" value="${e.val}" onchange="onSelectRadio(this)">
+        ${e.label}
+      </label>
+    `).join("");
+
+    target.insertAdjacentHTML("beforeend", `
+      <div class="q-box" id="box_${idx}">
+        <div class="q-title"><span class="q-index">${idx + 1}.</span>${p.text}</div>
+        <div class="q-context">${p.hint}</div>
+        <div class="choices-grid">${radios}</div>
+      </div>
+    `);
+  });
+
+  cargarBorrador();
+}
+
+function irPaso(num) {
+  document.querySelectorAll(".panel").forEach((el, i) => el.classList.toggle("active", i === num));
+  document.querySelectorAll(".step-tab").forEach((el, i) => el.classList.toggle("active", i === num));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function validarYAvanzar(modActual, pasoSiguiente) {
+  const faltantes = PREGUNTAS
+    .map((p, idx) => ({ p, idx }))
+    .filter(x => x.p.mod === modActual && !document.querySelector(`input[name="q_${x.idx}"]:checked`));
+
+  if (faltantes.length > 0) {
+    alert(`Por favor responde las ${faltantes.length} preguntas pendientes de este bloque.`);
+    document.getElementById(`box_${faltantes[0].idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  irPaso(pasoSiguiente);
+}
+
+function onSelectRadio(radio) {
+  radio.closest(".q-box").classList.add("answered");
+  actualizarBarra();
+  guardarBorrador();
+}
+
+function actualizarBarra() {
+  const total = PREGUNTAS.length;
+  const hechas = document.querySelectorAll('input[type="radio"]:checked').length;
+  const pct = Math.round((hechas / total) * 100);
+
+  document.getElementById("txtProgreso").innerText = `${hechas} de ${total} situaciones respondidas`;
+  document.getElementById("barraProgreso").style.width = `${pct}%`;
+
+  [1, 2, 3, 4].forEach(mod => {
+    const completo = PREGUNTAS
+      .map((p, idx) => ({ p, idx }))
+      .filter(x => x.p.mod === mod)
+      .every(x => document.querySelector(`input[name="q_${x.idx}"]:checked`));
+    document.getElementById(`tab_${mod}`).classList.toggle("done", completo);
+  });
+}
+
+function guardarBorrador() {
+  const resp = {};
+  PREGUNTAS.forEach((_, idx) => {
+    const sel = document.querySelector(`input[name="q_${idx}"]:checked`);
+    if (sel) resp[idx] = sel.value;
+  });
+  localStorage.setItem(STORAGE_BORRADOR, JSON.stringify({
+    nombre: document.getElementById("inpNombre").value,
+    edad: document.getElementById("inpEdad").value,
+    informante: document.getElementById("inpInformante").value,
+    resp
+  }));
+}
+
+function cargarBorrador() {
+  const raw = localStorage.getItem(STORAGE_BORRADOR);
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    if (d.nombre) document.getElementById("inpNombre").value = d.nombre;
+    if (d.edad) document.getElementById("inpEdad").value = d.edad;
+    if (d.informante) document.getElementById("inpInformante").value = d.informante;
+    if (d.resp) {
+      Object.entries(d.resp).forEach(([idx, val]) => {
+        const r = document.querySelector(`input[name="q_${idx}"][value="${val}"]`);
+        if (r) {
+          r.checked = true;
+          r.closest(".q-box").classList.add("answered");
+        }
+      });
+    }
+    actualizarBarra();
+  } catch (e) {}
+}
+
+function limpiarTodo() {
+  localStorage.removeItem(STORAGE_BORRADOR);
+  document.getElementById("inpNombre").value = "";
+  document.getElementById("inpEdad").value = "14";
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+    r.checked = false;
+    r.closest(".q-box").classList.remove("answered");
+  });
+  actualizarBarra();
+  irPaso(0);
+}
+
+function llenarEjemplo() {
+  if (!document.getElementById("inpNombre").value.trim()) {
+    document.getElementById("inpNombre").value = "Sebas";
+  }
+  PREGUNTAS.forEach((p, idx) => {
+    let val = 1;
+    if (p.dim === "inatt") val = idx % 2 === 0 ? 3 : 2;
+    if (p.dim === "social" || p.dim === "rigid") val = 2;
+    if (p.dim === "hyper") val = 1;
+    const r = document.querySelector(`input[name="q_${idx}"][value="${val}"]`);
+    r.checked = true;
+    r.closest(".q-box").classList.add("answered");
+  });
+  actualizarBarra();
+  guardarBorrador();
+  irPaso(4);
+}
+
+function verResultados() {
+  const faltantes = PREGUNTAS
+    .map((p, idx) => ({ p, idx }))
+    .filter(x => !document.querySelector(`input[name="q_${x.idx}"]:checked`));
+
+  if (faltantes.length > 0) {
+    alert(`Faltan ${faltantes.length} preguntas por responder antes de ver la hoja de respuestas.`);
+    irPaso(faltantes[0].p.mod);
+    setTimeout(() => {
+      document.getElementById(`box_${faltantes[0].idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 100);
+    return;
+  }
+
+  const puntos = { inatt: 0, hyper: 0, social: 0, rigid: 0 };
+  PREGUNTAS.forEach((p, idx) => {
+    puntos[p.dim] += parseInt(document.querySelector(`input[name="q_${idx}"]:checked`).value);
+  });
+
+  const pct = {
+    inatt: Math.round((puntos.inatt / 24) * 100),
+    hyper: Math.round((puntos.hyper / 24) * 100),
+    social: Math.round((puntos.social / 24) * 100),
+    rigid: Math.round((puntos.rigid / 24) * 100)
+  };
+
+  const resultado = {
+    nombre: document.getElementById("inpNombre").value.trim() || "El adolescente",
+    edad: document.getElementById("inpEdad").value || "14",
+    informante: document.getElementById("inpInformante").value,
+    fecha: new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }),
+    puntos,
+    pct
+  };
+
+  localStorage.setItem(STORAGE_FINAL, JSON.stringify(resultado));
+  window.location.href = "respuestas.html";
+}
+
+document.addEventListener("DOMContentLoaded", construirPreguntas);
+</script>
+</body>
+</html>

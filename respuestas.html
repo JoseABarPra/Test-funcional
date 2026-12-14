@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja de Respuestas y Consejos — Brújula Adolescente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <header class="header-bar no-print">
+    <a href="index.html" class="logo-link">
+      <div class="logo-icon">B</div>
+      <span>Brújula Adolescente</span>
+    </a>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" onclick="window.print()">Guardar / Imprimir PDF</button>
+      <a href="index.html" class="btn btn-brand">Volver al cuestionario</a>
+    </div>
+  </header>
+
+  <main class="report-card" id="reporteRoot"></main>
+</div>
+
+<script>
+const STORAGE_FINAL = "brujula_result_v4";
+
+function obtenerCasuistica(pct, name) {
+  const { inatt, hyper, social, rigid } = pct;
+  const adhdMedia = (inatt + hyper) / 2;
+  const asdMedia = (social + rigid) / 2;
+
+  if (inatt >= 62 && hyper >= 58 && social >= 62 && rigid >= 62) {
+    return {
+      cod: "C01",
+      titulo: "Perfil Combinado de Alta Intensidad (Atención + Impulso + Sensibilidad Social y Sensorial)",
+      subtitulo: "Una mente muy rápida y creativa que al mismo tiempo necesita orden, calma sensorial y reglas claras.",
+      quePasa: `En ${name} conviven dos dinámicas que a veces parecen tirar en direcciones opuestas: por un lado, una mente veloz que busca estímulos nuevos y se dispersa con facilidad (rasgos tipo TDAH); por otro, una sensibilidad profunda hacia los ruidos, los cambios imprevistos y las reglas sociales no escritas (rasgos tipo espectro autista).`,
+      normalidad: "Hasta hace unos años se creía que ambos perfiles no podían coexistir. Hoy la investigación clínica muestra que entre el 30% y el 50% de adolescentes en el espectro autista también presentan rasgos marcados de TDAH. Es totalmente usual que llegue agotado a casa aunque por fuera parezca manejarlo todo.",
+      consejos: [
+        { tag: "Descompresión diaria", titulo: "Regla de los 30 minutos en calma al volver de clases", desc: "Después de soportar ruido y exigencia social todo el día, su cerebro llega saturado. Dale media hora libre de preguntas o deberes antes de exigir tareas." },
+        { tag: "Organización visual", titulo: "Listas cortas de máximo 3 pasos", desc: "Las órdenes verbales largas se pierden en segundos. Escribe en una pizarra o nota visible solo 3 tareas concretas para la tarde." },
+        { tag: "Anticipación", titulo: "Avisar cambios con margen", desc: "Si van a salir, recibir visitas o cambiar la rutina, avísale con tiempo. Saber qué ocurrirá reduce casi a la mitad la irritabilidad." },
+        { tag: "Ruta accesible", titulo: "Usa esta hoja en psicología escolar o centro de salud", desc: "Si no es posible pagar una consulta privada ahora, lleva este resumen impreso al psicólogo del colegio o al centro de salud público más cercano." }
+      ]
+    };
+  }
+
+  if (inatt >= 58 && hyper < 54 && (social >= 58 || rigid >= 58)) {
+    return {
+      cod: "C02",
+      titulo: "Perfil Silencioso: Dispersión Mental + Sensibilidad Social y Camuflaje",
+      subtitulo: "No genera problemas de conducta en clase, pero hace un esfuerzo interno enorme para concentrarse y encajar.",
+      quePasa: `${name} no muestra inquietud física llamativa, pero su mente se dispersa en tareas rutinarias mientras gasta mucha energía analizando cómo comportarse en grupo o lidiando con estímulos del entorno.`,
+      normalidad: "Este perfil pasa desapercibido en muchísimos adolescentes tranquilos porque no interrumpen el aula. Sin embargo, el esfuerzo constante de 'actuar' para encajar provoca cansancio extremo al final del día. No es falta de interés: es desgaste cognitivo.",
+      consejos: [
+        { tag: "Energía social", titulo: "Respetar su necesidad de estar a solas", desc: "Encerrarse en su cuarto a escuchar música, leer o dibujar no es aislamiento negativo: es su forma saludable de recargar batería." },
+        { tag: "Bloqueo de inicio", titulo: "La regla de los 5 minutos sin presión", desc: "Cuando una tarea lo paralice, proponle trabajar solo 5 minutos con permiso para parar. Una vez vencido el arranque, suele continuar." },
+        { tag: "Comunicación clara", titulo: "Hablar directo, sin indirectas", desc: "En casa, asegúrate de que los acuerdos sean explícitos y concretos para evitar malentendidos." }
+      ]
+    };
+  }
+
+  if (social >= 65 && rigid < 58 && adhdMedia < 50) {
+    return {
+      cod: "C03",
+      titulo: "Perfil de Esfuerzo Social y Lectura Literal (Camuflaje Adolescente)",
+      subtitulo: "Comprende el mundo desde la lógica y la honestidad, pero los códigos sociales adolescentes le resultan agotadores.",
+      quePasa: `El área donde ${name} muestra mayor intensidad es en la interacción social: prefiere vínculos profundos de uno a uno, toma las bromas de forma literal y siente que tiene que esforzarse mucho para seguir conversaciones grupales.`,
+      normalidad: "En la adolescencia las reglas sociales se llenan de dobles sentidos y presión grupal. Es muy común que jóvenes observadores imiten gestos para encajar (camuflaje social), sintiéndose agotados aunque tengan buenas calificaciones.",
+      consejos: [
+        { tag: "Vínculos sanos", titulo: "Buscar grupos por intereses reales", desc: "Conecta mucho mejor en talleres de arte, programación, ajedrez, música o deportes individuales que en reuniones ruidosas." },
+        { tag: "Seguridad", titulo: "Anticipar situaciones sociales nuevas", desc: "Antes de una exposición o reunión, conversar brevemente sobre qué se espera que pase baja la ansiedad." },
+        { tag: "Autoestima", titulo: "Valorar su autenticidad", desc: "Recuérdale que ser directo, leal y preferir pocos amigos buenos es una fortaleza, no un defecto." }
+      ]
+    };
+  }
+
+  if (rigid >= 65 && social < 65 && adhdMedia < 52) {
+    return {
+      cod: "C04",
+      titulo: "Perfil de Procesamiento Sensorial Intenso y Pensamiento Estructurado",
+      subtitulo: "Percibe los detalles, sonidos y texturas con mucha mayor intensidad que el promedio y valora la estabilidad.",
+      quePasa: `En ${name} destaca una fuerte sensibilidad a estímulos físicos (ruidos, luces, texturas de ropa o comida), necesidad de anticipar sus rutinas y una capacidad notable para sumergirse en sus temas favoritos.`,
+      normalidad: "El sistema nervioso de algunas personas filtra menos los estímulos del ambiente: un ruido de fondo leve puede sentirse muy invasivo. No es exageración; es una respuesta sensorial real y bien documentada.",
+      consejos: [
+        { tag: "Entorno físico", titulo: "Pequeñas adaptaciones en casa", desc: "Respetar sus preferencias con la ropa (cortar etiquetas, telas suaves) y permitir audífonos si hay mucho bullicio." },
+        { tag: "Transiciones", titulo: "Avisar 10 minutos antes de cambiar de actividad", desc: "Cuando esté concentrado en algo suyo, evita interrumpirlo de golpe. Un aviso previo evita frustración." },
+        { tag: "Motivación", titulo: "Aprovechar sus intereses profundos", desc: "Sus temas favoritos son su mejor puerta de entrada para aprender y ganar confianza." }
+      ]
+    };
+  }
+
+  if (social >= 60 && rigid >= 60 && adhdMedia < 54) {
+    return {
+      cod: "C05",
+      titulo: "Indicadores Claros del Espectro Autista (Comunicación Social + Estructura y Sentidos)",
+      subtitulo: "Una forma detallada, lógica y sensible de percibir el mundo que florece con entornos predecibles.",
+      quePasa: `Los resultados muestran rasgos consistentes tanto en la forma de socializar y leer indirectas como en la necesidad de rutinas claras y sensibilidad sensorial, mientras que su atención e impulsividad se mantienen estables.`,
+      normalidad: "Muchos adolescentes llegan a esta etapa sin haber sabido nunca por qué se sentían distintos al resto. Entender cómo funciona su cerebro suele traer un alivio enorme, porque permite dejar de exigirle que actúe como alguien que no es.",
+      consejos: [
+        { tag: "Evaluación formal", titulo: "Consultar con especialista en neurodesarrollo", desc: "Acude con este informe a psicología clínica o neuropediatría (pública o privada) para una valoración especializada." },
+        { tag: "En el colegio", titulo: "Pedir consignas claras y concretas", desc: "Rinde mucho mejor cuando las preguntas de examen son literales y sabe exactamente qué se espera de cada trabajo." },
+        { tag: "Cuidado diario", titulo: "Proteger sus espacios de descanso sensorial", desc: "Asegurar momentos tranquilos después de jornadas exigentes previene crisis de agotamiento." }
+      ]
+    };
+  }
+
+  if (inatt >= 62 && hyper < 50 && asdMedia < 50) {
+    return {
+      cod: "C06",
+      titulo: "Perfil de Atención Dispersa y Desgaste Ejecutivo (TDAH Predominio Inatento)",
+      subtitulo: "Mente creativa y reflexiva que pierde el hilo en lo rutinario, pero se concentra a fondo cuando algo le interesa.",
+      quePasa: `${name} presenta dificultades marcadas para sostener la atención en tareas largas, organizar sus tiempos y recordar pendientes diarios, sin mostrar hiperactividad física ni rasgos sociales del espectro autista.`,
+      normalidad: "Es uno de los perfiles más habituales en secundaria. Como no es inquieto ni interrumpe la clase, suele escuchar que 'es inteligente pero flojo'. En realidad, su cerebro regula distinto la motivación y le cuesta arrancar tareas sin estímulo inmediato.",
+      consejos: [
+        { tag: "Memoria externa", titulo: "Sacar los pendientes de la cabeza", desc: "No confiar solo en recordar. Usa una pizarra visible en su cuarto con las fechas clave y deja la mochila lista la noche anterior." },
+        { tag: "Método de estudio", titulo: "Bloques de 20 minutos + 5 de pausa", desc: "Estudiar dos horas seguidas agota su atención. Bloques cortos con pausas físicas mantienen el foco activo." },
+        { tag: "Autoestima", titulo: "Separar su valor personal de sus olvidos", desc: "Olvidar un cuaderno no es irresponsabilidad; necesita sistemas visuales de apoyo, no regaños." }
+      ]
+    };
+  }
+
+  if (hyper >= 60 && inatt < 58 && asdMedia < 50) {
+    return {
+      cod: "C07",
+      titulo: "Perfil de Alta Energía Física y Rapidez Mental (Predominio Impulsivo / Activo)",
+      subtitulo: "Un motor interno encendido que necesita movimiento para pensar y canalizar su intensidad.",
+      quePasa: `En ${name} predomina la inquietud motora o mental, la rapidez al hablar o responder y la dificultad para esperar o frenar impulsos en momentos de emoción.`,
+      normalidad: "En la adolescencia la hiperactividad no siempre es correr por el salón; muchas veces se expresa como mover la pierna sin parar, hablar rápido, sentir la mente acelerada de noche o reaccionar antes de pensar.",
+      consejos: [
+        { tag: "Movimiento útil", titulo: "Permitir movimiento mientras estudia", desc: "Usar una pelota antiestrés o caminar mientras repasa en voz alta mejora su concentración." },
+        { tag: "Freno emocional", titulo: "La pausa de los 90 segundos", desc: "Ante un enojo repentino, acordar una señal para tomar agua o respirar minuto y medio antes de responder evita discusiones." },
+        { tag: "Sueño", titulo: "Desacelerar 45 minutos antes de dormir", desc: "Dejar el celular fuera de la cama y anotar pendientes en un papel ayuda a apagar la aceleración nocturna." }
+      ]
+    };
+  }
+
+  if (inatt >= 58 && hyper >= 56 && asdMedia < 52) {
+    return {
+      cod: "C08",
+      titulo: "Indicadores Significativos de TDAH Combinado (Atención + Impulsividad)",
+      subtitulo: "Alta creatividad, espontaneidad y velocidad de ideas, acompañada de desorganización e impulsividad.",
+      quePasa: `Las respuestas reflejan una combinación clara de dispersión atencional (olvidos, desorden, procrastinación) junto con inquietud física o mental e impulsividad al actuar o conversar.`,
+      normalidad: "El TDAH combinado es muy frecuente en adolescentes. Con hábitos estructurados y apoyo adecuado, suelen destacar en áreas creativas, deportes, resolución rápida de problemas y proyectos dinámicos.",
+      consejos: [
+        { tag: "Valoración", titulo: "Consulta con Neuropediatría o Psicología Clínica", desc: "Lleva este informe a evaluación profesional (en el sistema público o privado) para recibir orientación integral." },
+        { tag: "Estudio acompañado", titulo: "Trabajar en compañía silenciosa (Body Doubling)", desc: "Hacer tareas mientras otra persona lee o trabaja en la misma mesa actúa como un ancla que reduce distracciones." },
+        { tag: "Motivación", titulo: "Reconocer el esfuerzo diario", desc: "Valorar cuando logra sentarse 20 minutos a avanzar una tarea fortalece su constancia más que castigar una nota." }
+      ]
+    };
+  }
+
+  if (rigid >= 58 && social < 55 && adhdMedia < 52) {
+    return {
+      cod: "C09",
+      titulo: "Perfil de Pensamiento Profundo, Detallista y Apasionado",
+      subtitulo: "Gran capacidad de concentración en temas específicos y preferencia por el orden y la previsibilidad.",
+      quePasa: `${name} no muestra dificultades sociales ni dispersión general, pero sí una tendencia marcada a sumergirse intensamente en sus intereses, notar detalles mínimos y preferir que los planes no cambien de imprevisto.`,
+      normalidad: "Tener una mente analítica, estructurada y con intereses profundos es un rasgo frecuente en futuros investigadores, programadores y artistas. Solo requiere cuidar que los imprevistos no generen demasiado estrés.",
+      consejos: [
+        { tag: "Equilibrio", titulo: "Usar alarmas suaves para salir del hiperfoco", desc: "Cuando esté muy concentrado en algo que le apasiona, un temporizador visual le ayuda a recordar comer o dormir a su hora." },
+        { tag: "Flexibilidad", titulo: "Acordar un 'Plan B' de antemano", desc: "En salidas o actividades nuevas, conversar qué hacer si algo cambia reduce la incomodidad." }
+      ]
+    };
+  }
+
+  if (social >= 54 && social < 65 && rigid < 54 && adhdMedia < 50) {
+    return {
+      cod: "C10",
+      titulo: "Sensibilidad Interpersonal y Cansancio en Grupos Grandes",
+      subtitulo: "Prefiere vínculos genuinos y tranquilos; las dinámicas sociales masivas le demandan energía extra.",
+      quePasa: `Se observa cierta incomodidad o agotamiento en reuniones grupales y tendencia a tomar las cosas de forma directa, sin indicadores marcados en atención, impulsividad ni rigidez sensorial.`,
+      normalidad: "La adolescencia aumenta mucho la presión por pertenecer. Es completamente normal que un joven reflexivo o introvertido se sienta drenado en grupos grandes y prefiera conversaciones profundas con pocas personas.",
+      consejos: [
+        { tag: "Confianza", titulo: "No forzar la extroversión", desc: "Tener 1 o 2 amistades leales es más que suficiente para un desarrollo emocional sano." },
+        { tag: "Seguridad", titulo: "Preparar frases cómodas", desc: "Tener recursos sencillos para iniciar o cerrar charlas le da tranquilidad sin fingir otra personalidad." }
+      ]
+    };
+  }
+
+  if (inatt >= 45 && inatt < 58 && hyper < 50 && asdMedia < 48) {
+    return {
+      cod: "C11",
+      titulo: "Dispersión Moderada o Fatiga Ejecutiva Situacional",
+      subtitulo: "No alcanza un perfil clínico de TDAH, pero muestra señales de cansancio mental o falta de métodos de estudio.",
+      quePasa: `${name} presenta olvidos puntuales y dificultad para organizar tareas exigentes, dentro de un rango moderado que suele acentuarse en épocas de exámenes o poco descanso.`,
+      normalidad: "En adolescentes, dormir menos de 8 horas, el uso nocturno de pantallas o el estrés académico producen síntomas muy parecidos a una falta de atención leve y mejoran rápido al ajustar rutinas.",
+      consejos: [
+        { tag: "Descanso", titulo: "Cuidar las horas de sueño y pantallas nocturnas", desc: "Dormir bien es el mejor regulador natural de la atención adolescente. Desconecta el celular 40 minutos antes de dormir." },
+        { tag: "Método", titulo: "Centralizar todo en una sola agenda", desc: "Anotar todas las entregas en un único cuaderno o app evita la sensación de tener mil pendientes sueltos." }
+      ]
+    };
+  }
+
+  if (hyper >= 45 && hyper < 56 && inatt < 50 && asdMedia < 48) {
+    return {
+      cod: "C12",
+      titulo: "Inquietud Interna y Necesidad de Canalización Física",
+      subtitulo: "Nivel de energía alto que busca vías de escape saludables en el día a día.",
+      quePasa: `Se observan momentos de impaciencia, inquietud física o mente acelerada, sin deterioro importante en la atención ni en la comunicación social.`,
+      normalidad: "El crecimiento físico y los cambios de la adolescencia suelen generar picos de energía e impaciencia que se regulan muy bien con actividad física constante.",
+      consejos: [
+        { tag: "Cuerpo", titulo: "Actividad física regular", desc: "Caminar, entrenar o practicar un deporte 3 veces por semana descarga la inquietud interna y mejora el ánimo." },
+        { tag: "Calma", titulo: "Respiración lenta antes de dormir", desc: "Cinco minutos de respiración profunda al acostarse ayudan a bajar revoluciones." }
+      ]
+    };
+  }
+
+  if (adhdMedia >= 40 || asdMedia >= 40) {
+    return {
+      cod: "C13",
+      titulo: "Rasgos Neurodiversos Leves / Perfil Mixto de Seguimiento",
+      subtitulo: "Presenta algunas características puntuales de sensibilidad o dispersión, sin alcanzar umbrales clínicos.",
+      quePasa: `${name} muestra pinceladas tanto de dispersión/energía como de sensibilidad social o sensorial, pero en una intensidad leve que hoy logra manejar en su vida cotidiana.`,
+      normalidad: "Todos nos ubicamos en algún punto de un continuo cognitivo. Tener algunos rasgos sin bloqueo grave es completamente normal; conocer sus puntos sensibles ayuda a prevenir el estrés en grados superiores.",
+      consejos: [
+        { tag: "Prevención", titulo: "Mantener rutinas claras y flexibles", desc: "Conservar horarios estables de descanso y estudio, dejando tiempo libre para sus intereses personales." },
+        { tag: "Observación", titulo: "Reevaluar si sube la exigencia", desc: "Si notas que al pasar de grado escolar aumentan la ansiedad o el bloqueo, consulta con psicología educativa." }
+      ]
+    };
+  }
+
+  return {
+    cod: "C14",
+    titulo: "Funcionamiento Cognitivo y Social Dentro de Parámetros Esperados",
+    subtitulo: "Buen equilibrio entre atención, regulación emocional, flexibilidad y conexión con su entorno.",
+    quePasa: `Las puntuaciones de ${name} en las cuatro dimensiones evaluadas se encuentran dentro del rango habitual para su edad, sin indicadores de alarma de TDAH ni del espectro autista.`,
+    normalidad: "Aunque todos los adolescentes tienen días de distracción, desorden o ganas de estar solos, en este caso esos momentos forman parte natural de su desarrollo.",
+    consejos: [
+      { tag: "Vínculo", titulo: "Sostener espacios de diálogo sin juicio", desc: "Seguir conversando de forma cercana sobre sus intereses, amigos y emociones fortalece su confianza." },
+      { tag: "Hábitos", titulo: "Cuidar el equilibrio estudio-descanso", desc: "Fomentar actividad física, buen sueño y tiempo fuera de pantallas mantiene su mente despejada." }
+    ]
+  };
+}
+
+function renderInforme() {
+  const root = document.getElementById("reporteRoot");
+  const raw = localStorage.getItem(STORAGE_FINAL);
+
+  if (!raw) {
+    root.innerHTML = `
+      <div class="story-section">
+        <span class="kicker">Sin datos guardados</span>
+        <h2>Aún no has completado el cuestionario</h2>
+        <p>Responde las 32 situaciones cotidianas en la página inicial para generar aquí tu explicación personalizada y tus consejos prácticos.</p>
+        <a href="index.html" class="btn btn-brand" style="margin-top:12px;">Ir al cuestionario</a>
+      </div>
+    `;
+    return;
+  }
+
+  const data = JSON.parse(raw);
+  const caso = obtenerCasuistica(data.pct, data.nombre);
+
+  const kpis = [
+    { label: "Atención y orden", val: data.pct.inatt, color: "#1E3A8A", estado: data.pct.inatt >= 58 ? "Intensidad alta" : (data.pct.inatt >= 45 ? "Moderado" : "En rango esperado") },
+    { label: "Energía e impulso", val: data.pct.hyper, color: "#B45309", estado: data.pct.hyper >= 56 ? "Intensidad alta" : (data.pct.hyper >= 45 ? "Moderado" : "En rango esperado") },
+    { label: "Esfuerzo social", val: data.pct.social, color: "#047857", estado: data.pct.social >= 58 ? "Intensidad alta" : (data.pct.social >= 48 ? "Moderado" : "En rango esperado") },
+    { label: "Sentidos y rutinas", val: data.pct.rigid, color: "#BE123C", estado: data.pct.rigid >= 58 ? "Intensidad alta" : (data.pct.rigid >= 48 ? "Moderado" : "En rango esperado") }
+  ];
+
+  root.innerHTML = `
+    <div style="border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:20px;">
+      <span class="kicker">Casuística ${caso.cod} · Orientación personalizada</span>
+      <h1 style="font-size:1.85rem; line-height:1.2; margin-bottom:8px;">${caso.titulo}</h1>
+      <p style="font-size:1rem; color:var(--ink-soft); margin-bottom:10px;">${caso.subtitulo}</p>
+      <div style="font-size:0.84rem; color:var(--ink-muted);">
+        <strong>Evaluado:</strong> ${data.nombre} (${data.edad} años) &nbsp;·&nbsp;
+        <strong>Respondido por:</strong> ${data.informante} &nbsp;·&nbsp;
+        <strong>Fecha:</strong> ${data.fecha}
+      </div>
+    </div>
+
+    <div class="calm-alert">
+      <h3>Primero, respira tranquilo: esto es una guía para entender, no una sentencia</h3>
+      <p>Es muy normal sentir miedo, duda o tristeza al ver porcentajes elevados. Tener rasgos de atención dispersa o sensibilidad autista no significa que haya algo malo en ${data.nombre}: significa que su cerebro procesa los estímulos y las relaciones con reglas distintas. Comprenderlo a tiempo evita culpas innecesarias.</p>
+    </div>
+
+    <div class="kpi-grid">
+      ${kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-title">${k.label}</div>
+          <div class="kpi-num">${k.val}%</div>
+          <div class="kpi-tag" style="color:${k.color};">${k.estado}</div>
+          <div class="bar-wrap"><div class="bar-val" style="width:${k.val}%; background:${k.color};"></div></div>
+        </div>
+      `).join("")}
+    </div>
+
+    <section class="story-section">
+      <h2>¿Qué pasa en el día a día?</h2>
+      <p>${caso.quePasa}</p>
+      <div class="usual-box">
+        <h4>¿Por qué esto es más usual de lo que crees?</h4>
+        <p>${caso.normalidad}</p>
+      </div>
+    </section>
+
+    <section class="story-section">
+      <h2>Consejos prácticos que puedes seguir desde hoy</h2>
+      <p>Estas recomendaciones están tomadas de guías clínicas de psicología infanto-juvenil y manejo de funciones ejecutivas. No hace falta aplicarlas todas juntas; empieza por la que te resulte más sencilla esta semana:</p>
+      <div class="tips-grid">
+        ${caso.consejos.map((c, i) => `
+          <div class="tip-card">
+            <span class="tip-pill">Consejo ${i + 1} · ${c.tag}</span>
+            <h4>${c.titulo}</h4>
+            <p>${c.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <footer class="legal-note">
+      <strong>Nota importante:</strong> Esta hoja de respuestas cruza las 32 situaciones respondidas con criterios orientativos basados en las escalas <em>SNAP-IV</em> (Swanson et al.), <em>AQ-Adolescent</em> (Baron-Cohen et al.) y <em>CAT-Q</em> (Hull et al.). Es una herramienta educativa y de acompañamiento inicial; si existe malestar emocional intenso o dificultades escolares persistentes, acude al psicólogo de tu institución educativa o al centro de salud público más cercano llevando este documento impreso.
+    </footer>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", renderInforme);
+</script>
+</body>
+</html>
