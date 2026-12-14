@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resultados y Manual Práctico — Brújula Mental</title>
+  <title>Resultados y Guía Práctica — Brújula Mental</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="container">
   <header class="header-bar no-print">
-    <a href="index.html" class="logo-link">
+    <a href="index.html" onclick="cerrarYLimpiarSesion(event)" class="logo-link">
       <div class="logo-icon">B</div>
       <span>Brújula Mental</span>
     </a>
     <nav class="top-nav">
-      <a href="index.html" class="nav-link">Evaluación</a>
-      <a href="respuestas.html" class="nav-link active">Mis Respuestas</a>
-      <a href="guias.html" class="nav-link">Guías y Libros</a>
-      <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="window.print()">Guardar PDF</button>
+      <button type="button" class="btn btn-outline" style="padding:7px 14px;font-size:0.84rem;" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button type="button" class="btn btn-brand" style="padding:7px 14px;font-size:0.84rem;" onclick="cerrarYLimpiarSesion()">Finalizar y borrar datos</button>
     </nav>
   </header>
 
@@ -27,19 +25,26 @@
 
 <script src="datos_evaluacion.js"></script>
 <script>
-const STORAGE_FINAL = "brujula_result_v5";
+const SESSION_FINAL = "brujula_sesion_activa";
+
+function cerrarYLimpiarSesion(e) {
+  if (e) e.preventDefault();
+  sessionStorage.clear();
+  localStorage.clear();
+  window.location.href = "index.html";
+}
 
 function renderInforme() {
   const root = document.getElementById("reporteRoot");
-  const raw = localStorage.getItem(STORAGE_FINAL);
+  const raw = sessionStorage.getItem(SESSION_FINAL);
 
   if (!raw) {
     root.innerHTML = `
       <div class="story-section">
-        <span class="kicker">Sin datos previos</span>
-        <h2>Aún no has completado ninguna evaluación</h2>
-        <p>Elige la etapa de vida (Niños, Adolescentes o Adultos) y responde las 32 situaciones para obtener tu diagnóstico orientativo y tu manual práctico de 4 semanas.</p>
-        <a href="index.html" class="btn btn-brand" style="margin-top:12px;">Ir a la evaluación</a>
+        <span class="kicker">Sesión finalizada</span>
+        <h2>No hay ninguna evaluación activa en este momento</h2>
+        <p>Por privacidad, los resultados no quedan guardados en este dispositivo una vez que terminas de leerlos o cierras la ventana. Inicia una nueva evaluación para obtener tu guía personalizada.</p>
+        <a href="index.html" class="btn btn-brand" style="margin-top:12px;">Iniciar nueva evaluación</a>
       </div>
     `;
     return;
@@ -57,7 +62,7 @@ function renderInforme() {
 
   root.innerHTML = `
     <div style="border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:18px;">
-      <span class="kicker">${data.nombreEtapa} · Perfil ${perfil.cod}</span>
+      <span class="kicker">${data.nombreEtapa} · Orientación personalizada</span>
       <h1 style="font-size:1.72rem; line-height:1.22; margin-bottom:8px;">${perfil.titulo}</h1>
       <p style="font-size:0.96rem; color:var(--ink-soft); margin-bottom:10px;">${perfil.subtitulo}</p>
       <div style="font-size:0.82rem; color:var(--ink-muted);">
@@ -93,29 +98,33 @@ function renderInforme() {
     </section>
 
     <section class="story-section">
-      <h2>Manual Práctico de 4 Semanas (Ejercicios basados en estudios)</h2>
-      <p>Los psicólogos clínicos trabajan con protocolos estructurados por etapas. Aplica un ejercicio por semana sin presionarte:</p>
+      <h2>Guía Práctica de 4 Semanas</h2>
+      <p>Aplica un paso por semana sin presionarte; son estrategias usadas en consulta clínica adaptadas a la vida diaria:</p>
       <div class="manual-grid">
         ${perfil.manualSemanas.map(m => `
           <div class="manual-card">
             <span class="manual-pill">${m.semana}</span>
             <h4>${m.titulo}</h4>
-            <p>${m.desc}</p>
-            <div class="manual-source">Base: ${m.fuente}</div>
+            <p style="margin-bottom:0;">${m.desc}</p>
           </div>
         `).join("")}
       </div>
 
       <div class="book-box">
-        <h4>Libros y guías científicas de referencia para profundizar</h4>
+        <h4>Libros y guías de referencia para profundizar</h4>
         <ul>
           ${perfil.libros.map(l => `<li>${l}</li>`).join("")}
         </ul>
       </div>
     </section>
 
+    <div class="footer-actions no-print">
+      <button type="button" class="btn btn-outline" onclick="window.print()">Imprimir o guardar en PDF</button>
+      <button type="button" class="btn btn-brand" onclick="cerrarYLimpiarSesion()">Finalizar y borrar mis datos</button>
+    </div>
+
     <footer class="legal-note">
-      <strong>Nota de orientación:</strong> Este informe cruza las 32 respuestas con criterios validados de las escalas <em>Vanderbilt / SNAP-IV</em>, <em>ASRS-v1.1 (OMS)</em>, <em>CAST / AQ</em> y <em>CAT-Q</em>. Si existe angustia intensa o bloqueo escolar/laboral persistente, lleva este documento impreso al psicólogo de tu institución educativa o centro de salud comunitario más cercano.
+      <strong>Nota de orientación:</strong> Este resumen cruza las 32 respuestas con criterios orientativos de las escalas <em>Vanderbilt / SNAP-IV</em>, <em>ASRS-v1.1 (OMS)</em>, <em>CAST / AQ</em> y <em>CAT-Q</em>. Si existe angustia intensa o bloqueo escolar/laboral persistente, lleva este documento impreso al psicólogo de tu institución educativa o centro de salud comunitario más cercano.
     </footer>
   `;
 }

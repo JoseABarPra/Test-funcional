@@ -16,7 +16,6 @@
     </a>
     <nav class="top-nav">
       <a href="index.html" class="nav-link active">Evaluación</a>
-      <a href="respuestas.html" class="nav-link">Mis Respuestas</a>
       <a href="guias.html" class="nav-link">Guías y Libros</a>
     </nav>
   </header>
@@ -64,7 +63,7 @@
       <div class="panel-num num-blue">1</div>
       <div>
         <h2>Datos básicos</h2>
-        <p>Personaliza tu hoja de resultados y el manual práctico final (toma unos 4 minutos).</p>
+        <p>Personaliza tu hoja de resultados y la guía práctica final (toma unos 4 minutos).</p>
       </div>
     </div>
     <div class="fields-row">
@@ -143,7 +142,7 @@
     <div id="lista_mod_4"></div>
     <div class="footer-actions">
       <button type="button" class="btn btn-outline" onclick="irPaso(3)">&larr; Anterior</button>
-      <button type="button" class="btn btn-emerald" onclick="verResultados()">Ver diagnóstico y manual &rarr;</button>
+      <button type="button" class="btn btn-emerald" onclick="verResultados()">Ver orientación y guía práctica &rarr;</button>
     </div>
   </section>
 </div>
@@ -164,7 +163,11 @@ const FONDOS_HERO = {
 };
 
 let etapaActual = "adolescentes";
-const STORAGE_FINAL = "brujula_result_v5";
+const SESSION_FINAL = "brujula_sesion_activa";
+
+// Limpieza automática de sesiones anteriores al iniciar
+sessionStorage.removeItem(SESSION_FINAL);
+localStorage.clear();
 
 function aplicarFondoHero() {
   const banner = document.getElementById("heroBanner");
@@ -278,7 +281,7 @@ function guardarBorrador() {
     const sel = document.querySelector(`input[name="q_${idx}"]:checked`);
     if (sel) resp[idx] = sel.value;
   });
-  localStorage.setItem(`brujula_draft_${etapaActual}`, JSON.stringify({
+  sessionStorage.setItem(`brujula_draft_${etapaActual}`, JSON.stringify({
     nombre: document.getElementById("inpNombre").value,
     edad: document.getElementById("inpEdad").value,
     informante: document.getElementById("inpInformante").value,
@@ -287,7 +290,7 @@ function guardarBorrador() {
 }
 
 function limpiarTodo() {
-  localStorage.removeItem(`brujula_draft_${etapaActual}`);
+  sessionStorage.removeItem(`brujula_draft_${etapaActual}`);
   cambiarEtapa(etapaActual, false);
 }
 
@@ -314,7 +317,7 @@ function verResultados() {
     .filter(x => !document.querySelector(`input[name="q_${x.idx}"]:checked`));
 
   if (faltantes.length > 0) {
-    alert(`Faltan ${faltantes.length} preguntas por responder antes de ver el diagnóstico.`);
+    alert(`Faltan ${faltantes.length} preguntas por responder antes de ver los resultados.`);
     irPaso(faltantes[0].p.mod);
     setTimeout(() => {
       document.getElementById(`box_${faltantes[0].idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
@@ -345,7 +348,8 @@ function verResultados() {
     pct
   };
 
-  localStorage.setItem(STORAGE_FINAL, JSON.stringify(resultado));
+  sessionStorage.setItem(SESSION_FINAL, JSON.stringify(resultado));
+  sessionStorage.removeItem(`brujula_draft_${etapaActual}`);
   window.location.href = "respuestas.html";
 }
 
