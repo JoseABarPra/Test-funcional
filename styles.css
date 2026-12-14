@@ -139,16 +139,32 @@ h1, h2, h3 {
 
 /* Hero editorial adaptable */
 .hero-card {
-  background: var(--surface);
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: right center;
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 28px;
+  padding: 36px 32px;
   margin-bottom: 20px;
   box-shadow: var(--shadow);
-  display: grid;
-  grid-template-columns: 1.45fr 0.55fr;
-  gap: 20px;
+  min-height: 250px;
+  display: flex;
   align-items: center;
+  transition: background-image 0.25s ease;
+}
+
+.hero-card .hero-text-wrap {
+  max-width: 56%;
+}
+
+@media (max-width: 720px) {
+  .hero-card {
+    background-position: bottom center;
+    padding: 24px 18px 150px;
+  }
+  .hero-card .hero-text-wrap {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 680px) {

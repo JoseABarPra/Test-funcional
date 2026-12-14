@@ -9,7 +9,6 @@
 <body>
 
 <div class="container">
-  <!-- Cabecera con navegación -->
   <header class="header-bar">
     <a href="index.html" class="logo-link">
       <div class="logo-icon">B</div>
@@ -22,36 +21,29 @@
     </nav>
   </header>
 
-  <!-- Selector de etapa de vida -->
   <div class="stage-selector" role="tablist" aria-label="Selecciona etapa de vida">
     <button type="button" class="stage-btn" id="btn_stage_ninos" onclick="cambiarEtapa('ninos')">
-      <span class="st-emoji">🧸</span>
       <span class="st-title">Niños y Niñas</span>
       <span class="st-age">6 a 10 años</span>
     </button>
     <button type="button" class="stage-btn active" id="btn_stage_adolescentes" onclick="cambiarEtapa('adolescentes')">
-      <span class="st-emoji">🎧</span>
       <span class="st-title">Adolescentes</span>
       <span class="st-age">11 a 22 años</span>
     </button>
     <button type="button" class="stage-btn" id="btn_stage_adultos" onclick="cambiarEtapa('adultos')">
-      <span class="st-emoji">💼</span>
       <span class="st-title">Adultos</span>
       <span class="st-age">23 años a más</span>
     </button>
   </div>
 
-  <!-- Hero dinámico según edad -->
-  <section class="hero-card">
-    <div>
+  <section class="hero-card" id="heroBanner">
+    <div class="hero-text-wrap">
       <span class="kicker" id="heroKicker">Adolescencia · Escalas SNAP-IV, AQ-Adol y CAT-Q</span>
       <h1 id="heroTitle">Entender cómo funciona su mente es el primer paso para acompañarlo</h1>
-      <p id="heroDesc">32 situaciones cotidianas sobre concentración, impulso, vida social y sensibilidad sensorial. Diseñado para responder desde el celular con explicaciones claras y guía práctica.</p>
+      <p id="heroDesc">Recorre 32 situaciones cotidianas sobre concentración, impulso, vida social y sensibilidad sensorial. Diseñado para responder desde el celular con explicaciones claras y guía práctica.</p>
     </div>
-    <div class="hero-visual" id="heroIllustration"></div>
   </section>
 
-  <!-- Barra de progreso -->
   <nav class="nav-sticky">
     <div class="progress-header">
       <span id="txtProgreso">0 de 32 situaciones respondidas</span>
@@ -67,7 +59,6 @@
     </div>
   </nav>
 
-  <!-- PASO 0: DATOS -->
   <section class="panel active" id="panel_0">
     <div class="panel-head">
       <div class="panel-num num-blue">1</div>
@@ -96,7 +87,6 @@
     </div>
   </section>
 
-  <!-- BLOQUES 1 AL 4 -->
   <section class="panel" id="panel_1">
     <div class="panel-head">
       <div class="panel-num num-blue">2</div>
@@ -161,37 +151,30 @@
 <script src="datos_evaluacion.js"></script>
 <script>
 const ESCALA_OPCIONES = [
-  { val: 0, emo: "😌", label: "Casi nunca" },
-  { val: 1, emo: "🤔", label: "A veces" },
-  { val: 2, emo: "⚡", label: "Frecuente" },
-  { val: 3, emo: "🔥", label: "Casi siempre" }
+  { val: 0, label: "Casi nunca" },
+  { val: 1, label: "A veces" },
+  { val: 2, label: "Con frecuencia" },
+  { val: 3, label: "Casi siempre" }
 ];
 
-const ILUSTRACIONES = {
-  ninos: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="90" cy="90" r="82" fill="#FFFBEB"/>
-    <rect x="44" y="96" width="38" height="38" rx="8" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
-    <rect x="92" y="82" width="44" height="52" rx="8" fill="#A7F3D0" stroke="#047857" stroke-width="2.5"/>
-    <polygon points="90,34 114,72 66,72" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2.5"/>
-    <circle cx="136" cy="48" r="10" fill="#FECDD3" stroke="#BE123C" stroke-width="2"/>
-  </svg>`,
-  adolescentes: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="90" cy="90" r="82" fill="#EFF6FF"/>
-    <circle cx="90" cy="90" r="56" stroke="#1E3A8A" stroke-width="2" stroke-dasharray="5 5"/>
-    <path d="M90 36L104 76L144 90L104 104L90 144L76 104L36 90L76 76L90 36Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="2"/>
-    <circle cx="90" cy="90" r="10" fill="#047857"/>
-  </svg>`,
-  adultos: `<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="90" cy="90" r="82" fill="#ECFDF5"/>
-    <rect x="46" y="48" width="88" height="84" rx="14" fill="#FFFFFF" stroke="#047857" stroke-width="2.5"/>
-    <line x1="64" y1="74" x2="116" y2="74" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
-    <line x1="64" y1="92" x2="104" y2="92" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
-    <line x1="64" y1="110" x2="112" y2="110" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
-  </svg>`
+const FONDOS_HERO = {
+  ninos: "hero-ninos.jpg",
+  adolescentes: "hero-cabecera.jpg",
+  adultos: "hero-adultos.jpg"
 };
 
 let etapaActual = "adolescentes";
 const STORAGE_FINAL = "brujula_result_v5";
+
+function aplicarFondoHero() {
+  const banner = document.getElementById("heroBanner");
+  if (!banner) return;
+  const esMovil = window.innerWidth <= 720;
+  const gradiente = esMovil
+    ? "linear-gradient(180deg, rgba(246, 245, 241, 0.96) 0%, rgba(246, 245, 241, 0.90) 62%, rgba(246, 245, 241, 0.25) 100%)"
+    : "linear-gradient(90deg, rgba(246, 245, 241, 0.97) 0%, rgba(246, 245, 241, 0.88) 46%, rgba(246, 245, 241, 0.12) 75%, rgba(246, 245, 241, 0) 100%)";
+  banner.style.backgroundImage = `${gradiente}, url('${FONDOS_HERO[etapaActual]}')`;
+}
 
 function cambiarEtapa(nuevaEtapa, conservarRespuestas = false) {
   etapaActual = nuevaEtapa;
@@ -203,7 +186,7 @@ function cambiarEtapa(nuevaEtapa, conservarRespuestas = false) {
   document.getElementById("heroKicker").innerText = cfg.kicker;
   document.getElementById("heroTitle").innerText = cfg.titulo;
   document.getElementById("heroDesc").innerText = cfg.descripcion;
-  document.getElementById("heroIllustration").innerHTML = ILUSTRACIONES[etapaActual];
+  aplicarFondoHero();
 
   document.getElementById("inpNombre").placeholder = cfg.placeholderNombre;
   const inpEdad = document.getElementById("inpEdad");
@@ -226,20 +209,14 @@ function cambiarEtapa(nuevaEtapa, conservarRespuestas = false) {
     const radios = ESCALA_OPCIONES.map(e => `
       <label class="choice-pill">
         <input type="radio" name="q_${idx}" value="${e.val}" onchange="onSelectRadio(this)">
-        <span class="c-emo">${e.emo}</span>
         <span>${e.label}</span>
       </label>
     `).join("");
 
     target.insertAdjacentHTML("beforeend", `
       <div class="q-box" id="box_${idx}">
-        <div class="q-top-row">
-          <div class="q-icon-badge">${p.icon}</div>
-          <div>
-            <div class="q-title"><span class="q-index">${idx + 1}.</span>${p.text}</div>
-            <div class="q-context">${p.hint}</div>
-          </div>
-        </div>
+        <div class="q-title"><span class="q-index">${idx + 1}.</span>${p.text}</div>
+        <div class="q-context">${p.hint}</div>
         <div class="choices-grid">${radios}</div>
       </div>
     `);
@@ -372,6 +349,7 @@ function verResultados() {
   window.location.href = "respuestas.html";
 }
 
+window.addEventListener("resize", aplicarFondoHero);
 document.addEventListener("DOMContentLoaded", () => cambiarEtapa("adolescentes"));
 </script>
 </body>
